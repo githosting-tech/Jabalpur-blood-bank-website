@@ -1,0 +1,526 @@
+
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import {
+  Droplet,
+  Heart,
+  ArrowRight,
+  ShieldCheck,
+  HeartPulse,
+  Users,
+  Sparkles,
+  Plus,
+} from "lucide-react";
+
+const Herosection = () => {
+  return (
+    <section className="relative isolate overflow-hidden bg-gradient-to-br from-white via-[#fff7f8] to-blue-100">
+
+      {/* Background Decoration */}
+      <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-red-200/30 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl" />
+
+      <div className="relative mx-auto grid max-w-[1450px] items-center gap-10 px-6 py-16 md:px-12 lg:min-h-[590px] lg:grid-cols-2 lg:px-20 lg:py-12">
+
+        {/* LEFT CONTENT */}
+        <div className="relative z-10">
+
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-red-100 bg-white px-4 py-2 text-sm font-bold text-red-600 shadow-sm">
+            <Sparkles size={16} />
+            Every Drop Counts
+          </div>
+
+          <h1 className="text-5xl font-black leading-[1.12] tracking-tight text-[#14213d] sm:text-6xl lg:text-[72px]">
+            Give Blood
+            <span className="block bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
+              Save Lives
+            </span>
+          </h1>
+
+          <div className="mt-5 h-1.5 w-40 rounded-full bg-gradient-to-r from-red-500 to-red-200" />
+
+          <p className="mt-7 max-w-lg text-base leading-8 text-slate-600 md:text-lg">
+            Your one donation can make a lifetime difference.
+            Join our blood donor community and help save lives.
+            Because every drop has the power to give someone hope.
+          </p>
+
+          {/* Buttons */}
+          <div className="mt-9 flex flex-wrap gap-4">
+
+            <Link
+              href="/donate"
+              className="group flex items-center gap-3 rounded-full bg-gradient-to-r from-red-500 to-red-700 px-7 py-4 text-sm font-bold text-white shadow-xl shadow-red-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-red-300"
+            >
+              <Droplet size={20} fill="white" />
+              Donate Blood
+              <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+
+            <Link
+              href="/find-blood"
+              className="flex items-center gap-3 rounded-full border border-slate-200 bg-white px-7 py-4 text-sm font-bold text-slate-700 shadow-sm transition-all hover:-translate-y-1 hover:border-red-300 hover:text-red-600"
+            >
+              <HeartPulse size={19} />
+              Find Blood
+            </Link>
+
+          </div>
+
+          {/* Trust Info */}
+          <div className="mt-9 flex flex-wrap items-center gap-5">
+
+            <div className="flex items-center gap-2 text-sm text-slate-500">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                <ShieldCheck size={19} />
+              </div>
+              Safe Donation
+            </div>
+
+            <div className="flex items-center gap-2 text-sm text-slate-500">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-red-50 text-red-600">
+                <Heart size={19} />
+              </div>
+              Save Lives
+            </div>
+
+            <div className="flex items-center gap-2 text-sm text-slate-500">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+                <Users size={19} />
+              </div>
+              Join Donors
+            </div>
+
+          </div>
+        </div>
+
+        {/* RIGHT 3D VISUAL */}
+        <div className="relative mx-auto flex h-[420px] w-full max-w-[580px] items-center justify-center sm:h-[480px]">
+
+          {/* Glow Circle */}
+          <div className="absolute h-[320px] w-[320px] rounded-full bg-gradient-to-br from-red-200/70 to-blue-200/60 blur-3xl sm:h-[400px] sm:w-[400px]" />
+
+          {/* Decorative Circles */}
+          <div className="absolute h-[340px] w-[340px] rounded-full border border-red-200/60 sm:h-[430px] sm:w-[430px]" />
+          <div className="absolute h-[275px] w-[275px] rounded-full border border-blue-200/70 sm:h-[350px] sm:w-[350px]" />
+
+          {/* 3D Blood Drop */}
+          <div className="absolute left-[5%] top-[20%] z-10 flex h-[205px] w-[175px] items-center justify-center rounded-[50%_50%_50%_50%/70%_70%_30%_30%] bg-gradient-to-br from-red-400 via-red-600 to-red-950 shadow-[inset_-18px_-20px_30px_#75000e,inset_12px_12px_25px_#ffffff90,15px_25px_40px_#a9002545] animate-[float_4s_ease-in-out_infinite] sm:h-[250px] sm:w-[210px]">
+
+            <div className="absolute left-9 top-12 h-24 w-6 rotate-12 rounded-full bg-white/40 blur-md" />
+
+            <Plus size={90} strokeWidth={4} className="text-white drop-shadow-lg" />
+
+          </div>
+
+          {/* Blood Bag */}
+          <div className="absolute right-[13%] top-[12%] z-20 h-[275px] w-[145px] rotate-6 rounded-[25px_25px_30px_30px] border-[5px] border-white bg-gradient-to-br from-white/95 to-blue-100/60 shadow-[12px_20px_35px_#1e386e35] sm:h-[310px] sm:w-[165px]">
+
+            {/* Tube */}
+            <div className="absolute -top-12 left-[48%] h-12 w-4 rounded-t-full border-x-4 border-t-4 border-red-500 bg-white/70" />
+
+            {/* Bag Liquid */}
+            <div className="absolute bottom-2 left-2 right-2 h-[65%] overflow-hidden rounded-xl bg-gradient-to-br from-red-400 via-red-600 to-red-950 shadow-inner">
+
+              <div className="absolute left-4 top-5 h-24 w-4 rotate-12 rounded-full bg-white/30 blur-sm" />
+
+              <div className="absolute -top-5 left-0 h-10 w-full rounded-full bg-red-300/70" />
+
+            </div>
+
+            {/* Blood Group Label */}
+            <div className="absolute left-3 right-3 top-[90px] rounded-xl bg-white px-2 py-3 text-center shadow-lg sm:top-[100px]">
+
+              <h2 className="text-5xl font-black text-slate-900">A+</h2>
+
+              <p className="mt-1 text-xs font-bold text-slate-600">
+                BLOOD GROUP
+              </p>
+
+              <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-red-500" />
+
+              <p className="mt-2 text-[8px] font-bold tracking-wider text-slate-400">
+                BLOOD BANK
+              </p>
+
+            </div>
+
+            {/* Bottom Connector */}
+            <div className="absolute -bottom-4 left-1/2 h-5 w-7 -translate-x-1/2 rounded-b-md bg-red-600" />
+
+          </div>
+
+          {/* Floating Heart */}
+          <div className="absolute bottom-[12%] right-[2%] z-30 animate-[float_3s_ease-in-out_infinite]">
+
+            <div className="relative">
+              <Heart size={85} fill="#ed001b" stroke="#ed001b" className="drop-shadow-xl" />
+              <Plus size={35} strokeWidth={4} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white" />
+            </div>
+
+          </div>
+
+          {/* Floating Donor Badge */}
+          <div className="absolute bottom-[8%] left-[13%] z-30 flex rotate-[-5deg] items-center gap-3 rounded-2xl border border-white bg-white/95 px-4 py-3 shadow-xl backdrop-blur-md">
+
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-600">
+              <Heart size={22} fill="currentColor" />
+            </div>
+
+            <div>
+              <p className="text-sm font-extrabold text-slate-800">
+                Be a Hero
+              </p>
+              <p className="text-[10px] text-slate-500">
+                Become a Blood Donor
+              </p>
+            </div>
+
+          </div>
+
+          {/* Top Floating Message */}
+          <div className="absolute right-0 top-0 z-30 rounded-2xl border border-white bg-white/90 px-4 py-3 text-center shadow-lg backdrop-blur-md sm:right-2">
+
+            <p className="font-serif text-sm italic text-slate-600">
+              Together We Can
+            </p>
+
+            <h3 className="text-lg font-black text-red-600">
+              Save Lives!
+            </h3>
+
+          </div>
+
+          {/* Small Floating Dots */}
+          <div className="absolute left-[12%] top-[10%] h-4 w-4 rounded-full bg-red-400 shadow-lg shadow-red-200" />
+          <div className="absolute bottom-[20%] right-[20%] h-3 w-3 rounded-full bg-blue-400" />
+
+        </div>
+      </div>
+
+      {/* Animation */}
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-14px);
+          }
+        }
+      `}</style>
+
+    </section>
+  );
+};
+
+export default Herosection;
+
+
+
+// "use client";
+
+// import Link from "next/link";
+// import { motion } from "framer-motion";
+// import { Canvas } from "@react-three/fiber";
+// import {
+//   Float,
+//   Sparkles,
+//   ContactShadows,
+//   PresentationControls,
+// } from "@react-three/drei";
+// import {
+//   Heart,
+//   ArrowRight,
+//   ShieldCheck,
+//   Droplet,
+//   Activity,
+//   Users,
+//   Plus,
+// } from "lucide-react";
+
+// // 3D Blood Drop Model
+// function BloodDrop() {
+//   return (
+//     <Float speed={2} rotationIntensity={0.35} floatIntensity={0.7}>
+//       <group rotation={[0, 0, Math.PI]}>
+//         {/* Main rounded part */}
+//         <mesh position={[0, -0.15, 0]} scale={[0.65, 0.72, 0.55]}>
+//           <sphereGeometry args={[1, 64, 64]} />
+//           <meshPhysicalMaterial
+//             color="#e11d48"
+//             roughness={0.12}
+//             metalness={0.08}
+//             clearcoat={1}
+//             clearcoatRoughness={0.05}
+//           />
+//         </mesh>
+
+//         {/* Pointed top */}
+//         <mesh position={[0, 0.55, 0]} rotation={[0, 0, 0]}>
+//           <coneGeometry args={[0.46, 0.85, 64]} />
+//           <meshPhysicalMaterial
+//             color="#e11d48"
+//             roughness={0.12}
+//             metalness={0.08}
+//             clearcoat={1}
+//           />
+//         </mesh>
+
+//         {/* Shine */}
+//         <mesh position={[-0.25, -0.05, 0.48]} scale={[0.09, 0.22, 0.025]}>
+//           <sphereGeometry args={[1, 32, 32]} />
+//           <meshBasicMaterial color="#ffffff" transparent opacity={0.8} />
+//         </mesh>
+//       </group>
+//     </Float>
+//   );
+// }
+
+// // Small floating blood cells
+// function BloodCells() {
+//   const cells = [
+//     [-1.7, 0.9, -0.5, 0.13],
+//     [1.6, 1.1, -0.8, 0.16],
+//     [1.7, -0.9, 0, 0.12],
+//     [-1.5, -1.1, 0.2, 0.18],
+//     [0.9, 1.7, -1, 0.09],
+//   ];
+
+//   return (
+//     <>
+//       {cells.map(([x, y, z, scale], index) => (
+//         <Float
+//           key={index}
+//           speed={1 + index * 0.25}
+//           floatIntensity={1.2}
+//         >
+//           <mesh position={[x, y, z]} scale={scale}>
+//             <sphereGeometry args={[1, 32, 32]} />
+//             <meshPhysicalMaterial
+//               color="#fb7185"
+//               roughness={0.25}
+//               metalness={0.1}
+//               clearcoat={1}
+//             />
+//           </mesh>
+//         </Float>
+//       ))}
+//     </>
+//   );
+// }
+
+// // 3D Scene
+// function BloodScene() {
+//   return (
+//     <>
+//       <ambientLight intensity={1.5} />
+//       <directionalLight position={[4, 5, 5]} intensity={3} />
+//       <pointLight position={[-4, 2, 3]} intensity={2} color="#fb7185" />
+//       <pointLight position={[3, -3, 2]} intensity={1.5} color="#ffffff" />
+
+//       <PresentationControls
+//         global
+//         rotation={[0, 0, 0]}
+//         polar={[-0.3, 0.3]}
+//         azimuth={[-0.5, 0.5]}
+//         config={{ mass: 2, tension: 200 }}
+//         snap={{ mass: 4, tension: 250 }}
+//       >
+//         <BloodDrop />
+//         <BloodCells />
+//       </PresentationControls>
+
+//       <Sparkles
+//         count={55}
+//         scale={4.5}
+//         size={3}
+//         speed={0.4}
+//         opacity={0.55}
+//         color="#fb7185"
+//       />
+
+//       <ContactShadows
+//         position={[0, -1.65, 0]}
+//         opacity={0.25}
+//         scale={4}
+//         blur={2.5}
+//         far={3}
+//       />
+//     </>
+//   );
+// }
+
+// export default function Herosection() {
+//   return (
+//     <section className="relative isolate overflow-hidden bg-gradient-to-br from-white via-rose-50/70 to-red-50">
+//       {/* Background decoration */}
+//       <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-rose-200/30 blur-3xl" />
+//       <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-red-100/50 blur-3xl" />
+
+//       <div className="relative mx-auto grid min-h-[680px] max-w-7xl items-center gap-8 px-5 py-14 md:grid-cols-2 md:px-8 lg:py-20">
+
+//         {/* Left Content */}
+//         <div className="relative z-10">
+//           <motion.div
+//             initial={{ opacity: 0, y: 20 }}
+//             animate={{ opacity: 1, y: 0 }}
+//             transition={{ duration: 0.6 }}
+//             className="mb-7 inline-flex items-center gap-2 rounded-full border border-red-100 bg-white/80 px-4 py-2 shadow-sm"
+//           >
+//             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-100 text-red-600">
+//               <Heart size={15} fill="currentColor" />
+//             </span>
+//             <span className="text-xs font-bold tracking-wide text-red-600 sm:text-sm">
+//               EVERY DROP COUNTS
+//             </span>
+//           </motion.div>
+
+//           <motion.h1
+//             initial={{ opacity: 0, y: 25 }}
+//             animate={{ opacity: 1, y: 0 }}
+//             transition={{ duration: 0.7, delay: 0.1 }}
+//             className="max-w-xl text-5xl font-black leading-[1.08] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl"
+//           >
+//             Give Blood.
+//             <br />
+//             <span className="bg-gradient-to-r from-red-500 via-rose-600 to-red-700 bg-clip-text text-transparent">
+//               Save Lives.
+//             </span>
+//           </motion.h1>
+
+//           <motion.p
+//             initial={{ opacity: 0, y: 20 }}
+//             animate={{ opacity: 1, y: 0 }}
+//             transition={{ duration: 0.7, delay: 0.2 }}
+//             className="mt-7 max-w-lg text-base leading-8 text-slate-600 sm:text-lg"
+//           >
+//             Your one donation can bring hope to someone in need.
+//             Join our blood donation community and help save precious lives.
+//           </motion.p>
+
+//           {/* Buttons */}
+//           <motion.div
+//             initial={{ opacity: 0, y: 20 }}
+//             animate={{ opacity: 1, y: 0 }}
+//             transition={{ duration: 0.7, delay: 0.3 }}
+//             className="mt-9 flex flex-wrap gap-4"
+//           >
+//             <Link
+//               href="/donate"
+//               className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-red-500 to-rose-600 px-7 py-4 text-sm font-bold text-white shadow-xl shadow-red-200 transition hover:-translate-y-1 hover:shadow-2xl"
+//             >
+//               <Heart size={18} fill="white" />
+//               Donate Blood
+//               <ArrowRight
+//                 size={17}
+//                 className="transition group-hover:translate-x-1"
+//               />
+//             </Link>
+
+//             <Link
+//               href="/find-blood"
+//               className="inline-flex items-center gap-3 rounded-full border border-red-200 bg-white px-7 py-4 text-sm font-bold text-red-600 shadow-sm transition hover:-translate-y-1 hover:border-red-400 hover:bg-red-50"
+//             >
+//               <Droplet size={18} />
+//               Find Blood
+//             </Link>
+//           </motion.div>
+
+//           {/* Trust points */}
+//           <motion.div
+//             initial={{ opacity: 0 }}
+//             animate={{ opacity: 1 }}
+//             transition={{ delay: 0.6 }}
+//             className="mt-12 flex flex-wrap gap-x-7 gap-y-4"
+//           >
+//             <div className="flex items-center gap-2 text-sm font-semibold text-slate-600">
+//               <ShieldCheck size={19} className="text-green-500" />
+//               Safe Donation
+//             </div>
+//             <div className="flex items-center gap-2 text-sm font-semibold text-slate-600">
+//               <Activity size={19} className="text-red-500" />
+//               Quick Response
+//             </div>
+//             <div className="flex items-center gap-2 text-sm font-semibold text-slate-600">
+//               <Users size={19} className="text-blue-500" />
+//               Caring Community
+//             </div>
+//           </motion.div>
+//         </div>
+
+//         {/* Right 3D Visual */}
+//         <motion.div
+//           initial={{ opacity: 0, scale: 0.8, x: 30 }}
+//           animate={{ opacity: 1, scale: 1, x: 0 }}
+//           transition={{ duration: 1, delay: 0.2 }}
+//           className="relative mx-auto h-[390px] w-full max-w-[520px] sm:h-[480px] lg:h-[550px]"
+//         >
+//           {/* Decorative circle */}
+//           <div className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-red-200/70 sm:h-[410px] sm:w-[410px]" />
+//           <div className="absolute left-1/2 top-1/2 h-[245px] w-[245px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-red-100 via-rose-50 to-white shadow-[0_25px_80px_rgba(225,29,72,0.13)] sm:h-[340px] sm:w-[340px]" />
+
+//           {/* Actual 3D Canvas */}
+//           <div className="absolute inset-0 z-10">
+//             <Canvas
+//               camera={{ position: [0, 0, 5], fov: 42 }}
+//               dpr={[1, 1.7]}
+//               gl={{ alpha: true, antialias: true }}
+//             >
+//               <BloodScene />
+//             </Canvas>
+//           </div>
+
+//           {/* Floating info card */}
+//           <motion.div
+//             animate={{ y: [0, -10, 0] }}
+//             transition={{ duration: 3.5, repeat: Infinity }}
+//             className="absolute left-0 top-16 z-20 rounded-2xl border border-white bg-white/90 p-4 shadow-xl shadow-red-100/70 backdrop-blur-md sm:left-2"
+//           >
+//             <div className="flex items-center gap-3">
+//               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-600">
+//                 <Heart size={22} fill="currentColor" />
+//               </div>
+//               <div>
+//                 <p className="text-lg font-extrabold text-slate-900">1 Donation</p>
+//                 <p className="text-xs font-medium text-slate-500">Can save lives</p>
+//               </div>
+//             </div>
+//           </motion.div>
+
+//           {/* Blood group badge */}
+//           <motion.div
+//             animate={{ y: [0, 10, 0], rotate: [0, 4, 0] }}
+//             transition={{ duration: 4, repeat: Infinity }}
+//             className="absolute bottom-16 right-0 z-20 rounded-2xl border border-white bg-white/90 p-4 shadow-xl shadow-red-100/70 backdrop-blur-md sm:right-2"
+//           >
+//             <div className="flex items-center gap-3">
+//               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-100 text-red-600">
+//                 <Plus size={25} strokeWidth={3} />
+//               </div>
+//               <div>
+//                 <p className="text-lg font-extrabold text-slate-900">All Groups</p>
+//                 <p className="text-xs font-medium text-slate-500">Every blood type matters</p>
+//               </div>
+//             </div>
+//           </motion.div>
+
+//           {/* Small decorative icon */}
+//           <motion.div
+//             animate={{ rotate: 360, scale: [1, 1.15, 1] }}
+//             transition={{ rotate: { duration: 18, repeat: Infinity, ease: "linear" }, scale: { duration: 3, repeat: Infinity } }}
+//             className="absolute right-12 top-10 z-20 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-red-500 shadow-lg shadow-red-100"
+//           >
+//             <Droplet size={23} fill="currentColor" />
+//           </motion.div>
+//         </motion.div>
+//       </div>
+
+//       {/* Bottom wave-like transition */}
+//       <div className="absolute bottom-0 left-0 h-5 w-full rounded-t-[50%] bg-white/70" />
+//     </section>
+//   );
+// }
+

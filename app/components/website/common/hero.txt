@@ -1,0 +1,534 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import {
+  Droplet,
+  ShieldCheck,
+  Clock3,
+  HeartHandshake,
+  ArrowRight,
+  CalendarDays,
+} from "lucide-react";
+
+const HeroSection = () => {
+  const reduceMotion = useReducedMotion();
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const features = [
+    { icon: ShieldCheck, title: "Safe & Quality", sub: "Blood" },
+    { icon: Clock3, title: "24×7", sub: "Service" },
+    { icon: HeartHandshake, title: "Dedicated", sub: "Medical Team" },
+  ];
+
+  const slides = [
+    "/images/blood-donor-hero.jpg",
+    "/images/blood-donor-2.jpg",
+    "/images/blood-donor-3.jpg",
+  ];
+
+  useEffect(() => {
+    if (reduceMotion) return;
+
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [reduceMotion, slides.length]);
+
+  return (
+    <section className="relative isolate overflow-hidden bg-gradient-to-r from-red-600 via-red-600 to-rose-600 text-white">
+
+      {/* Background Decoration */}
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -left-32 top-10 h-96 w-96 rounded-full bg-rose-300/20 blur-3xl" />
+        <div className="absolute right-0 top-0 h-96 w-96 rounded-full bg-red-950/20 blur-3xl" />
+        <div className="absolute bottom-10 left-1/2 h-72 w-72 rounded-full bg-rose-400/20 blur-3xl" />
+      </div>
+
+      <div className="relative mx-auto grid min-h-[540px] max-w-[1600px] items-center lg:grid-cols-[46%_54%]">
+
+        {/* LEFT CONTENT */}
+        <div className="relative z-20 px-6 pb-10 pt-12 sm:px-10 lg:py-12 lg:pl-16 lg:pr-0">
+
+          {/* Main Heading */}
+          <motion.h1
+            initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-[66px]"
+          >
+            Donate Blood...
+            <span className="mt-1 block text-white">
+              Save Lives...
+            </span>
+          </motion.h1>
+
+          {/* Description */}
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.7 }}
+            className="mt-5 max-w-lg text-base leading-7 text-white/90 sm:text-lg"
+          >
+            A single donation can bring
+            <br className="hidden sm:block" />
+            new hope to someone's life.
+          </motion.p>
+
+          {/* Buttons */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35 }}
+            className="mt-7 flex flex-wrap gap-3"
+          >
+            <Link
+              href="/donor-registration"
+              className="group inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-red-600 shadow-xl shadow-red-950/20 transition-all duration-300 hover:-translate-y-1 hover:bg-rose-50 hover:shadow-2xl sm:text-base"
+            >
+              <Droplet size={21} fill="currentColor" />
+              Donate Now
+              <ArrowRight
+                size={19}
+                className="transition-transform group-hover:translate-x-1"
+              />
+            </Link>
+
+            <Link
+              href="/blood-request"
+              className="inline-flex items-center gap-3 rounded-full border-2 border-white/90 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-red-600 sm:text-base"
+            >
+              <CalendarDays size={19} />
+              Book Appointment
+            </Link>
+          </motion.div>
+
+          {/* Features */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="mt-9 grid max-w-[500px] grid-cols-3"
+          >
+            {features.map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.title}
+                  className={`flex flex-col items-center px-2 text-center ${
+                    index !== 0 ? "border-l border-white/30" : ""
+                  }`}
+                >
+                  <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-white shadow-inner sm:h-12 sm:w-12">
+                    <Icon size={23} strokeWidth={2.3} />
+                  </div>
+
+                  <h3 className="text-xs font-bold text-white sm:text-sm">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-xs text-white/85 sm:text-sm">
+                    {item.sub}
+                  </p>
+                </div>
+              );
+            })}
+          </motion.div>
+        </div>
+
+        {/* RIGHT IMAGE SLIDER - DESKTOP */}
+        <div className="absolute inset-y-0 right-0 hidden w-[59%] overflow-hidden lg:block">
+
+          <AnimatePresence mode="sync">
+            <motion.img
+              key={activeSlide}
+              src={slides[activeSlide]}
+              alt="Blood donation with medical assistance"
+              initial={reduceMotion ? false : { opacity: 0, scale: 1.04 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1 }}
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+          </AnimatePresence>
+
+          {/* Image Blend */}
+          <div className="absolute inset-0 bg-gradient-to-r from-red-600 via-red-600/40 to-transparent" />
+
+          {/* Bottom Image Overlay */}
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-red-950/20 to-transparent" />
+
+          {/* Slider Indicators */}
+          <div className="absolute bottom-24 right-12 z-20 flex gap-2">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setActiveSlide(index)}
+                aria-label={`Show slide ${index + 1}`}
+                aria-pressed={activeSlide === index}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  activeSlide === index
+                    ? "w-8 bg-white"
+                    : "w-2.5 bg-white/60 hover:bg-white"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* MOBILE IMAGE SLIDER */}
+        <div className="relative z-10 mx-5 mb-24 overflow-hidden rounded-2xl border border-white/20 shadow-2xl shadow-red-950/20 lg:hidden">
+
+          <div className="relative h-[220px] sm:h-[280px]">
+            <AnimatePresence mode="sync">
+              <motion.img
+                key={activeSlide}
+                src={slides[activeSlide]}
+                alt="Blood donation"
+                initial={reduceMotion ? false : { opacity: 0, scale: 1.04 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.8 }}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </AnimatePresence>
+          </div>
+
+          {/* Mobile Indicators */}
+          <div className="absolute bottom-3 left-0 right-0 z-20 flex justify-center gap-2">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setActiveSlide(index)}
+                aria-label={`Show slide ${index + 1}`}
+                aria-pressed={activeSlide === index}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  activeSlide === index
+                    ? "w-7 bg-white"
+                    : "w-2 bg-white/60"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+      {/* BOTTOM RED WAVE */}
+      <div className="absolute bottom-0 left-0 z-30 w-full pointer-events-none">
+        <svg
+          className="absolute bottom-0 left-0 h-[105px] w-full"
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0 40 C100 80 160 5 260 28 C350 48 400 0 490 20 C590 45 640 72 740 40 C840 8 910 12 1000 38 C1100 68 1160 0 1250 22 C1340 45 1390 10 1440 28 L1440 120 L0 120 Z"
+            fill="#7F1D1D"
+            opacity="0.55"
+          />
+
+          <path
+            d="M0 58 C100 90 170 25 270 42 C370 60 410 12 500 32 C600 52 660 80 760 50 C860 20 920 22 1010 48 C1110 78 1170 15 1260 36 C1350 58 1400 24 1440 42 L1440 120 L0 120 Z"
+            fill="#DC2626"
+            opacity="0.65"
+          />
+
+          <path
+            d="M0 75 C110 100 180 48 280 58 C380 70 430 28 520 45 C620 65 680 88 780 65 C880 40 950 40 1040 62 C1140 88 1200 38 1290 52 C1370 65 1410 42 1440 54 L1440 120 L0 120 Z"
+            fill="#DC2626"
+          />
+        </svg>
+      </div>
+
+    </section>
+  );
+};
+
+export default HeroSection;
+
+
+
+// "use client";
+
+// import React, { useState, useEffect } from "react";
+// import Link from "next/link";
+// import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+// import {
+//   Droplet,
+//   ShieldCheck,
+//   Clock3,
+//   HeartHandshake,
+//   ArrowRight,
+//   CalendarDays,
+// } from "lucide-react";
+
+// const HeroSection = () => {
+//   const reduceMotion = useReducedMotion();
+//   const [activeSlide, setActiveSlide] = useState(0);
+
+//   const features = [
+//     { icon: ShieldCheck, title: "Safe & Quality", sub: "Blood" },
+//     { icon: Clock3, title: "24×7", sub: "Service" },
+//     { icon: HeartHandshake, title: "Dedicated", sub: "Medical Team" },
+//   ];
+
+ 
+//   const slides = [
+//   {
+//     url: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=1000&q=85",
+//     title: "Donate Blood, Save Lives",
+//     subtitle: "A small act of kindness can make a big difference.",
+//   },
+//   {
+//     url: "https://images.unsplash.com/photo-1612277795421-9bc7706a4a34?w=1000&q=85",
+//     title: "Every Drop Matters",
+//     subtitle: "Your donation gives someone another chance at life.",
+//   },
+//   {
+//     url: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1000&q=85",
+//     title: "Be Someone's Hero",
+//     subtitle: "Together we can make safe blood available for everyone.",
+//   },
+//   {
+//     url: "https://images.unsplash.com/photo-1584515933487-779824d29309?w=1000&q=85",
+//     title: "Give Blood, Give Hope",
+//     subtitle: "Join our mission to save precious lives.",
+//   },
+// ];
+
+
+//   useEffect(() => {
+//     if (reduceMotion) return;
+
+//     const interval = setInterval(() => {
+//       setActiveSlide((prev) => (prev + 1) % slides.length);
+//     }, 4000);
+
+//     return () => clearInterval(interval);
+//   }, [reduceMotion, slides.length]);
+
+//   return (
+//     <section className="relative isolate overflow-hidden bg-gradient-to-r from-red-600 via-red-600 to-rose-600 text-white">
+
+//       {/* Background Decoration */}
+//       <div className="absolute inset-0 -z-10 overflow-hidden">
+//         <div className="absolute -left-32 top-10 h-72 w-72 rounded-full bg-rose-300/20 blur-3xl" />
+//         <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-red-950/20 blur-3xl" />
+//       </div>
+
+//       <div className="relative mx-auto grid min-h-[440px] max-w-[1500px] items-center lg:grid-cols-[46%_54%]">
+
+//         {/* LEFT CONTENT */}
+//         <div className="relative z-20 px-5 pb-8 pt-9 sm:px-8 lg:py-8 lg:pl-14 lg:pr-0">
+
+//           {/* Small Label */}
+//           <motion.div
+//             initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+//             animate={{ opacity: 1, y: 0 }}
+//             transition={{ duration: 0.5 }}
+//             className="mb-3 flex items-center gap-2"
+//           >
+//             <span className="h-1.5 w-1.5 rounded-full bg-white" />
+//             <span className="text-[10px] font-bold uppercase tracking-[2px] text-white/90 sm:text-xs">
+//               Jabalpur Blood Bank
+//             </span>
+//           </motion.div>
+
+//           {/* Main Heading */}
+//           <motion.h1
+//             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+//             animate={{ opacity: 1, y: 0 }}
+//             transition={{ duration: 0.6 }}
+//             className="text-[34px] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[48px]"
+//           >
+//             Donate Blood...
+//             <span className="block text-white">
+//               Save Lives...
+//             </span>
+//           </motion.h1>
+
+//           {/* Description */}
+//           <motion.p
+//             initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+//             animate={{ opacity: 1, y: 0 }}
+//             transition={{ delay: 0.15, duration: 0.6 }}
+//             className="mt-3 max-w-md text-sm leading-6 text-white/90 sm:text-base"
+//           >
+//             A single donation can bring new hope to someone's life.
+//           </motion.p>
+
+//           {/* Buttons */}
+//           <motion.div
+//             initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+//             animate={{ opacity: 1, y: 0 }}
+//             transition={{ delay: 0.25 }}
+//             className="mt-5 flex flex-wrap gap-2.5"
+//           >
+//             <Link
+//               href="/donor-registration"
+//               className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-red-600 shadow-lg shadow-red-950/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-rose-50 sm:text-sm"
+//             >
+//               <Droplet size={17} fill="currentColor" />
+//               Donate Now
+//               <ArrowRight
+//                 size={15}
+//                 className="transition-transform group-hover:translate-x-1"
+//               />
+//             </Link>
+
+//             <Link
+//               href="/blood-request"
+//               className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-red-600 sm:text-sm"
+//             >
+//               <CalendarDays size={16} />
+//               Book Appointment
+//             </Link>
+//           </motion.div>
+
+//           {/* Compact Features */}
+//           <motion.div
+//             initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+//             animate={{ opacity: 1, y: 0 }}
+//             transition={{ delay: 0.4 }}
+//             className="mt-6 grid max-w-[420px] grid-cols-3"
+//           >
+//             {features.map((item, index) => {
+//               const Icon = item.icon;
+
+//               return (
+//                 <div
+//                   key={item.title}
+//                   className={`flex flex-col items-center px-2 text-center ${
+//                     index !== 0 ? "border-l border-white/30" : ""
+//                   }`}
+//                 >
+//                   <div className="mb-1.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white sm:h-10 sm:w-10">
+//                     <Icon size={19} strokeWidth={2.2} />
+//                   </div>
+
+//                   <h3 className="text-[10px] font-bold text-white sm:text-xs">
+//                     {item.title}
+//                   </h3>
+
+//                   <p className="text-[10px] text-white/80 sm:text-xs">
+//                     {item.sub}
+//                   </p>
+//                 </div>
+//               );
+//             })}
+//           </motion.div>
+//         </div>
+
+//         {/* RIGHT IMAGE SLIDER - DESKTOP */}
+//         <div className="absolute inset-y-0 right-0 hidden w-[57%] overflow-hidden lg:block">
+
+//           <AnimatePresence mode="sync">
+//             <motion.img
+//               key={activeSlide}
+//               src={slides[activeSlide]}
+//               alt="Blood donation with medical assistance"
+//               initial={reduceMotion ? false : { opacity: 0, scale: 1.03 }}
+//               animate={{ opacity: 1, scale: 1 }}
+//               exit={{ opacity: 0 }}
+//               transition={{ duration: 0.8 }}
+//               className="absolute inset-0 h-full w-full object-cover object-center"
+//             />
+//           </AnimatePresence>
+
+//           {/* Image Blend */}
+//           <div className="absolute inset-0 bg-gradient-to-r from-red-600 via-red-600/35 to-transparent" />
+
+//           {/* Slider Indicators */}
+//           <div className="absolute bottom-16 right-10 z-20 flex items-center gap-1.5">
+//             {slides.map((_, index) => (
+//               <button
+//                 key={index}
+//                 onClick={() => setActiveSlide(index)}
+//                 aria-label={`Show slide ${index + 1}`}
+//                 aria-pressed={activeSlide === index}
+//                 className={`h-2 rounded-full transition-all duration-300 ${
+//                   activeSlide === index
+//                     ? "w-6 bg-white"
+//                     : "w-2 bg-white/60 hover:bg-white"
+//                 }`}
+//               />
+//             ))}
+//           </div>
+//         </div>
+
+//         {/* MOBILE IMAGE SLIDER */}
+//         <div className="relative z-10 mx-5 mb-20 overflow-hidden rounded-xl border border-white/20 shadow-xl lg:hidden">
+
+//           <div className="relative h-[185px] sm:h-[230px]">
+//             <AnimatePresence mode="sync">
+//               <motion.img
+//                 key={activeSlide}
+//                 src={slides[activeSlide]}
+//                 alt="Blood donation"
+//                 initial={reduceMotion ? false : { opacity: 0, scale: 1.03 }}
+//                 animate={{ opacity: 1, scale: 1 }}
+//                 exit={{ opacity: 0 }}
+//                 transition={{ duration: 0.7 }}
+//                 className="absolute inset-0 h-full w-full object-cover"
+//               />
+//             </AnimatePresence>
+//           </div>
+
+//           {/* Mobile Indicators */}
+//           <div className="absolute bottom-2.5 left-0 right-0 z-20 flex justify-center gap-1.5">
+//             {slides.map((_, index) => (
+//               <button
+//                 key={index}
+//                 onClick={() => setActiveSlide(index)}
+//                 aria-label={`Show slide ${index + 1}`}
+//                 className={`h-1.5 rounded-full transition-all duration-300 ${
+//                   activeSlide === index
+//                     ? "w-6 bg-white"
+//                     : "w-1.5 bg-white/60"
+//                 }`}
+//               />
+//             ))}
+//           </div>
+//         </div>
+
+//       </div>
+
+//       {/* BOTTOM RED WAVE */}
+//       <div className="pointer-events-none absolute bottom-0 left-0 z-30 w-full">
+//         <svg
+//           className="absolute bottom-0 left-0 h-[75px] w-full"
+//           viewBox="0 0 1440 120"
+//           preserveAspectRatio="none"
+//           fill="none"
+//           xmlns="http://www.w3.org/2000/svg"
+//         >
+//           <path
+//             d="M0 40 C100 80 160 5 260 28 C350 48 400 0 490 20 C590 45 640 72 740 40 C840 8 910 12 1000 38 C1100 68 1160 0 1250 22 C1340 45 1390 10 1440 28 L1440 120 L0 120 Z"
+//             fill="#7F1D1D"
+//             opacity="0.45"
+//           />
+
+//           <path
+//             d="M0 58 C100 90 170 25 270 42 C370 60 410 12 500 32 C600 52 660 80 760 50 C860 20 920 22 1010 48 C1110 78 1170 15 1260 36 C1350 58 1400 24 1440 42 L1440 120 L0 120 Z"
+//             fill="#DC2626"
+//             opacity="0.65"
+//           />
+
+//           <path
+//             d="M0 75 C110 100 180 48 280 58 C380 70 430 28 520 45 C620 65 680 88 780 65 C880 40 950 40 1040 62 C1140 88 1200 38 1290 52 C1370 65 1410 42 1440 54 L1440 120 L0 120 Z"
+//             fill="#DC2626"
+//           />
+//         </svg>
+//       </div>
+
+//     </section>
+//   );
+// };
+
+// export default HeroSection;

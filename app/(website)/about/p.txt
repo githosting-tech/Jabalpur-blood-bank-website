@@ -1,0 +1,206 @@
+   <section className="px-5 pb-12 sm:px-8 lg:pb-16">
+  <motion.div
+    initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+    whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.5 }}
+    className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-rose-500 px-6 py-7 shadow-lg shadow-red-200/50 sm:px-9 lg:px-11"
+  >
+    {/* Decorative circles */}
+    <div className="pointer-events-none absolute -right-12 -top-20 h-56 w-56 rounded-full border-[25px] border-white/[0.07]" />
+    <div className="pointer-events-none absolute -bottom-24 right-1/4 h-48 w-48 rounded-full bg-rose-300/20 blur-3xl" />
+
+    <div className="relative flex flex-col items-center justify-between gap-5 sm:flex-row">
+
+      {/* Content */}
+      <div className="max-w-xl text-center sm:text-left">
+
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-white">
+          <Heart size={12} fill="currentColor" />
+          Be a Life Saver
+        </span>
+
+        <h2 className="mt-3 text-2xl font-black leading-tight text-white sm:text-3xl">
+          One Donation.
+          <span className="text-red-100"> Three Lives Saved.</span>
+        </h2>
+
+        <p className="mt-2 text-xs leading-6 text-red-50 sm:text-sm">
+          Your kindness can give someone another chance at life.
+          Become a voluntary blood donor today.
+        </p>
+
+        <div className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
+
+          <Link
+            href="/donate-blood"
+            className="group inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-xs font-extrabold text-red-600 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-50"
+          >
+            Become a Donor
+            <ArrowRight
+              size={14}
+              className="transition-transform group-hover:translate-x-1"
+            />
+          </Link>
+
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/40 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/20"
+          >
+            Contact Us
+            <Phone size={13} />
+          </Link>
+
+        </div>
+      </div>
+
+      {/* Animated SVG Heartbeat */}
+      <motion.div
+        animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
+        transition={{
+          duration: 3,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="hidden w-56 shrink-0 items-center justify-center sm:flex lg:w-64"
+      >
+        <svg
+          viewBox="0 0 260 150"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full overflow-visible"
+        >
+          {/* Soft glow */}
+          <circle cx="130" cy="75" r="57" fill="white" fillOpacity="0.08" />
+          <circle cx="130" cy="75" r="43" stroke="white" strokeOpacity="0.2" />
+
+          {/* Heartbeat background line */}
+          <path
+            d="M5 78 H75 L88 78 L99 52 L115 104 L132 27 L151 94 L163 78 H255"
+            stroke="white"
+            strokeOpacity="0.2"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* Animated heartbeat */}
+          <motion.path
+            d="M5 78 H75 L88 78 L99 52 L115 104 L132 27 L151 94 L163 78 H255"
+            stroke="white"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ pathLength: 0, opacity: 0.4 }}
+            animate={
+              reduceMotion
+                ? { pathLength: 1, opacity: 1 }
+                : { pathLength: [0, 1], opacity: [0.3, 1] }
+            }
+            transition={{
+              duration: 2,
+              repeat: reduceMotion ? 0 : Infinity,
+              ease: "easeInOut",
+            }}
+          />
+
+          {/* Center heart */}
+          <motion.path
+            d="M130 85 C130 85 105 69 105 53 C105 39 123 34 130 49 C137 34 155 39 155 53 C155 69 130 85 130 85Z"
+            fill="white"
+            animate={
+              reduceMotion
+                ? undefined
+                : { scale: [1, 1.12, 1] }
+            }
+            transition={{
+              duration: 1.2,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            style={{ transformOrigin: "130px 60px" }}
+          />
+
+          {/* Small decorative dots */}
+          <circle cx="30" cy="38" r="3" fill="white" fillOpacity="0.6" />
+          <circle cx="225" cy="112" r="4" fill="white" fillOpacity="0.5" />
+          <circle cx="210" cy="35" r="2" fill="white" fillOpacity="0.7" />
+        </svg>
+      </motion.div>
+
+    </div>
+  </motion.div>
+</section>
+
+
+
+
+
+card 
+
+   <section className="bg-white px-5 py-9 sm:px-8 lg:py-11">
+  <div className="mx-auto max-w-7xl">
+
+    <div className="mb-6 text-center">
+      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-red-600">
+        Our Impact
+      </span>
+
+      <h2 className="mt-2 text-2xl font-extrabold text-slate-900">
+        Together, We Make a Difference
+      </h2>
+
+      <p className="mt-1 text-xs text-slate-500">
+        Every contribution makes a life-changing difference.
+      </p>
+    </div>
+
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {stats.map((item, index) => {
+        const Icon = item.icon;
+
+        const gradients = [
+          "from-red-600 via-rose-500 to-pink-400",
+          "from-rose-600 via-red-500 to-orange-400",
+          "from-red-700 via-rose-600 to-fuchsia-500",
+          "from-pink-600 via-rose-500 to-red-400",
+        ];
+
+        return (
+          <motion.div
+            key={item.label}
+            initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: index * 0.07 }}
+            whileHover={reduceMotion ? undefined : { y: -4 }}
+            className={`group relative isolate overflow-hidden rounded-xl bg-gradient-to-br ${gradients[index % gradients.length]} p-3.5 text-white shadow-md shadow-red-200/40 transition-shadow duration-300 hover:shadow-lg sm:p-4`}
+          >
+            {/* Watermark Icon */}
+            <Icon
+              size={82}
+              strokeWidth={1.2}
+              className="pointer-events-none absolute -bottom-4 -right-4 -z-10 rotate-[-12deg] text-white/[0.13] transition-transform duration-500 group-hover:rotate-0 group-hover:scale-110"
+            />
+
+            {/* Soft Overlay */}
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/10 via-transparent to-white/10" />
+
+            <div className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-white/25 bg-white/20 backdrop-blur-sm">
+              <Icon size={16} />
+            </div>
+
+            <h3 className="relative mt-3 text-2xl font-black leading-none sm:text-3xl">
+              {item.value}
+            </h3>
+
+            <p className="relative mt-1.5 text-[10px] font-semibold text-white/90 sm:text-xs">
+              {item.label}
+            </p>
+          </motion.div>
+        );
+      })}
+    </div>
+
+  </div>
+</section>
