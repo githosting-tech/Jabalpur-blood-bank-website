@@ -1,5 +1,17 @@
+import db from "../lib/db";
 
-import db from "@/lib/db";
+
+
+
+export const getAllCamps = async () => {
+  const [rows] = await db.execute(
+    "SELECT * FROM donation_camps ORDER BY camp_date DESC"
+  );
+
+  return rows;
+};
+
+
 
 export const createCamp = async (camp) => {
   const [result] = await db.execute(
@@ -28,13 +40,6 @@ export const createCamp = async (camp) => {
   return result;
 };
 
-export const getAllCamps = async () => {
-  const [rows] = await db.execute(
-    "SELECT * FROM donation_camps ORDER BY camp_date DESC"
-  );
-
-  return rows;
-};
 
 export const getCampById = async (id) => {
   const [rows] = await db.execute(

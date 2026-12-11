@@ -1555,6 +1555,7 @@ import {
   ShieldCheck,
   LogIn,
 } from "lucide-react";
+import Image from "next/image";
 
 const Navbar = () => {
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -1736,7 +1737,7 @@ const Navbar = () => {
                 href="/"
                 className="flex items-center gap-2.5 group shrink-0"
               >
-                <motion.div
+                {/* <motion.div
                   whileHover={{ scale: 1.06, rotate: -6 }}
                   whileTap={{ scale: 0.95 }}
                   className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 flex items-center justify-center shadow-md shadow-red-500/25"
@@ -1751,11 +1752,31 @@ const Navbar = () => {
                       isFixed ? "border-red-600" : "border-white"
                     }`}
                   />
-                </motion.div>
+                </motion.div> */}
 
+
+                  <motion.div
+                whileHover={{ scale: 1.06, rotate: -6 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 flex items-center justify-center shadow-md shadow-red-500/25"
+              >
+                <Image
+                  src="/images/logo.png"
+                  alt="Blood Bank Logo"
+                  width={32}
+                  height={32}
+                  className="w-9 h-9 object-contain"
+                />
+
+                {/* <span
+                  className={`absolute -top-0.5 -right-0.5 w-3 h-3 bg-green-500 border-2 rounded-full ${
+                    isFixed ? "border-red-600" : "border-white"
+                  }`}
+                /> */}
+              </motion.div>
                 <div>
                   <h1
-                    className={`text-[22px] leading-none font-extrabold tracking-tight transition-colors duration-300 ${
+                    className={`text-[18px] leading-none font-extrabold tracking-tight transition-colors duration-300 ${
                       isFixed ? "text-white" : "text-gray-900"
                     }`}
                   >

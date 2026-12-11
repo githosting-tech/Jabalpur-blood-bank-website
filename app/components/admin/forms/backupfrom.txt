@@ -1,0 +1,946 @@
+
+// // "use client";
+
+// // import React, { useEffect, useRef, useState } from "react";
+// // import {
+// //   ImagePlus,
+// //   UploadCloud,
+// //   X,
+// //   Image as ImageIcon,
+// //   Tag,
+// //   FileText,
+// //   CheckCircle2,
+// //   Save,
+// //   RotateCcw,
+// // } from "lucide-react";
+
+// // const Galleryfrom = ({
+// //   initialData = null,
+// //   onSubmit,
+// //   onCancel,
+// // }) => {
+// //   const fileInputRef = useRef(null);
+
+// //   const [formData, setFormData] = useState({
+// //     title: "",
+// //     category: "",
+// //     image: "",
+// //     description: "",
+// //     status: "Active",
+// //   });
+
+// //   const [preview, setPreview] = useState("");
+// //   const [imageFile, setImageFile] = useState(null);
+// //   const [errors, setErrors] = useState({});
+
+// //   useEffect(() => {
+// //     if (initialData) {
+// //       setFormData({
+// //         title: initialData.title || "",
+// //         category: initialData.category || "",
+// //         image: initialData.image || "",
+// //         description: initialData.description || "",
+// //         status: initialData.status || "Active",
+// //       });
+
+// //       setPreview(initialData.image || "");
+// //     } else {
+// //       setFormData({
+// //         title: "",
+// //         category: "",
+// //         image: "",
+// //         description: "",
+// //         status: "Active",
+// //       });
+
+// //       setPreview("");
+// //       setImageFile(null);
+// //     }
+// //   }, [initialData]);
+
+// //   const handleChange = (e) => {
+// //     const { name, value } = e.target;
+
+// //     setFormData((prev) => ({
+// //       ...prev,
+// //       [name]: value,
+// //     }));
+
+// //     setErrors((prev) => ({
+// //       ...prev,
+// //       [name]: "",
+// //     }));
+// //   };
+
+// //   // IMAGE UPLOAD
+// //   const handleImageChange = (e) => {
+// //     const file = e.target.files?.[0];
+
+// //     if (!file) return;
+
+// //     if (!file.type.startsWith("image/")) {
+// //       setErrors((prev) => ({
+// //         ...prev,
+// //         image: "Please select a valid image.",
+// //       }));
+// //       return;
+// //     }
+
+// //     if (file.size > 5 * 1024 * 1024) {
+// //       setErrors((prev) => ({
+// //         ...prev,
+// //         image: "Image size should not exceed 5MB.",
+// //       }));
+// //       return;
+// //     }
+
+// //     setImageFile(file);
+// //     setPreview(URL.createObjectURL(file));
+
+// //     setErrors((prev) => ({
+// //       ...prev,
+// //       image: "",
+// //     }));
+// //   };
+
+// //   // REMOVE IMAGE
+// //   const handleRemoveImage = () => {
+// //     if (preview.startsWith("blob:")) {
+// //       URL.revokeObjectURL(preview);
+// //     }
+
+// //     setPreview("");
+// //     setImageFile(null);
+
+// //     setFormData((prev) => ({
+// //       ...prev,
+// //       image: "",
+// //     }));
+
+// //     if (fileInputRef.current) {
+// //       fileInputRef.current.value = "";
+// //     }
+// //   };
+
+// //   // FORM VALIDATION
+// //   const validateForm = () => {
+// //     const newErrors = {};
+
+// //     if (!formData.title.trim()) {
+// //       newErrors.title = "Image title is required.";
+// //     }
+
+// //     if (!formData.category) {
+// //       newErrors.category = "Please select a category.";
+// //     }
+
+// //     if (!preview) {
+// //       newErrors.image = "Please upload an image.";
+// //     }
+
+// //     if (!formData.description.trim()) {
+// //       newErrors.description = "Description is required.";
+// //     }
+
+// //     setErrors(newErrors);
+
+// //     return Object.keys(newErrors).length === 0;
+// //   };
+
+// //   // SUBMIT
+// //   const handleSubmit = (e) => {
+// //     e.preventDefault();
+
+// //     if (!validateForm()) return;
+
+// //     onSubmit?.({
+// //       ...formData,
+// //       image: imageFile || formData.image,
+// //     });
+// //   };
+
+// //   const inputClass =
+// //     "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-50";
+
+// //   const labelClass =
+// //     "mb-2 block text-xs font-bold text-gray-700";
+
+// //   return (
+// //     <form onSubmit={handleSubmit} className="space-y-5">
+
+// //       {/* IMAGE UPLOAD */}
+// //       <div>
+// //         <label className={labelClass}>
+// //           Gallery Image <span className="text-red-500">*</span>
+// //         </label>
+
+// //         <div
+// //           onClick={() => fileInputRef.current?.click()}
+// //           className={`group relative flex min-h-[190px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed transition ${
+// //             errors.image
+// //               ? "border-red-400 bg-red-50/50"
+// //               : "border-red-200 bg-red-50/40 hover:border-red-400 hover:bg-red-50"
+// //           }`}
+// //         >
+// //           {preview ? (
+// //             <>
+// //               <img
+// //                 src={preview}
+// //                 alt="Gallery preview"
+// //                 className="absolute inset-0 h-full w-full object-contain p-2"
+// //               />
+
+// //               <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition group-hover:opacity-100">
+// //                 <span className="flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-bold text-red-600">
+// //                   <UploadCloud size={16} />
+// //                   Change Image
+// //                 </span>
+// //               </div>
+// //             </>
+// //           ) : (
+// //             <>
+// //               <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-rose-500 text-white shadow-lg shadow-red-200">
+// //                 <ImagePlus size={26} />
+// //               </div>
+
+// //               <p className="text-sm font-bold text-gray-700">
+// //                 Upload Gallery Image
+// //               </p>
+
+// //               <p className="mt-1 text-xs text-gray-400">
+// //                 Click to browse or select an image
+// //               </p>
+
+// //               <span className="mt-3 rounded-lg bg-white px-3 py-1.5 text-[10px] font-bold text-red-600 shadow-sm">
+// //                 JPG, PNG, WEBP · Max 5MB
+// //               </span>
+// //             </>
+// //           )}
+// //         </div>
+
+// //         <input
+// //           ref={fileInputRef}
+// //           type="file"
+// //           accept="image/jpeg,image/png,image/webp"
+// //           onChange={handleImageChange}
+// //           className="hidden"
+// //         />
+
+// //         {preview && (
+// //           <button
+// //             type="button"
+// //             onClick={handleRemoveImage}
+// //             className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:text-red-700"
+// //           >
+// //             <X size={14} />
+// //             Remove Image
+// //           </button>
+// //         )}
+
+// //         {errors.image && (
+// //           <p className="mt-1 text-xs text-red-500">
+// //             {errors.image}
+// //           </p>
+// //         )}
+// //       </div>
+
+// //       {/* TITLE AND CATEGORY */}
+// //       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+// //         <div>
+// //           <label className={labelClass}>
+// //             Image Title <span className="text-red-500">*</span>
+// //           </label>
+
+// //           <div className="relative">
+// //             <ImageIcon
+// //               size={16}
+// //               className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+// //             />
+
+// //             <input
+// //               type="text"
+// //               name="title"
+// //               value={formData.title}
+// //               onChange={handleChange}
+// //               placeholder="Enter image title"
+// //               className={`${inputClass} pl-10`}
+// //             />
+// //           </div>
+
+// //           {errors.title && (
+// //             <p className="mt-1 text-xs text-red-500">
+// //               {errors.title}
+// //             </p>
+// //           )}
+// //         </div>
+
+// //         <div>
+// //           <label className={labelClass}>
+// //             Category <span className="text-red-500">*</span>
+// //           </label>
+
+// //           <div className="relative">
+// //             <Tag
+// //               size={16}
+// //               className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+// //             />
+
+// //             <select
+// //               name="category"
+// //               value={formData.category}
+// //               onChange={handleChange}
+// //               className={`${inputClass} appearance-none pl-10`}
+// //             >
+// //               <option value="">Select Category</option>
+// //               <option value="Donation Camp">Donation Camp</option>
+// //               <option value="Donor Activities">Donor Activities</option>
+// //               <option value="Our Team">Our Team</option>
+// //               <option value="Awareness">Awareness</option>
+// //               <option value="Events">Events</option>
+// //               <option value="Other">Other</option>
+// //             </select>
+// //           </div>
+
+// //           {errors.category && (
+// //             <p className="mt-1 text-xs text-red-500">
+// //               {errors.category}
+// //             </p>
+// //           )}
+// //         </div>
+// //       </div>
+
+// //       {/* DESCRIPTION */}
+// //       <div>
+// //         <label className={labelClass}>
+// //           Description <span className="text-red-500">*</span>
+// //         </label>
+
+// //         <div className="relative">
+// //           <FileText
+// //             size={16}
+// //             className="absolute left-3 top-4 text-gray-400"
+// //           />
+
+// //           <textarea
+// //             name="description"
+// //             rows={3}
+// //             value={formData.description}
+// //             onChange={handleChange}
+// //             placeholder="Write a short description about this image..."
+// //             className={`${inputClass} resize-none pl-10`}
+// //           />
+// //         </div>
+
+// //         {errors.description && (
+// //           <p className="mt-1 text-xs text-red-500">
+// //             {errors.description}
+// //           </p>
+// //         )}
+// //       </div>
+
+// //       {/* STATUS */}
+// //       <div>
+// //         <label className={labelClass}>
+// //           Image Status
+// //         </label>
+
+// //         <div className="grid grid-cols-2 gap-3">
+// //           {["Active", "Inactive"].map((status) => (
+// //             <button
+// //               type="button"
+// //               key={status}
+// //               onClick={() =>
+// //                 setFormData((prev) => ({
+// //                   ...prev,
+// //                   status,
+// //                 }))
+// //               }
+// //               className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-xs font-bold transition ${
+// //                 formData.status === status
+// //                   ? status === "Active"
+// //                     ? "border-green-300 bg-green-50 text-green-600"
+// //                     : "border-orange-300 bg-orange-50 text-orange-600"
+// //                   : "border-gray-200 bg-gray-50 text-gray-500 hover:bg-gray-100"
+// //               }`}
+// //             >
+// //               <CheckCircle2 size={16} />
+// //               {status}
+// //             </button>
+// //           ))}
+// //         </div>
+// //       </div>
+
+// //       {/* ACTION BUTTONS */}
+// //       <div className="flex flex-col-reverse justify-end gap-2 border-t border-gray-100 pt-4 sm:flex-row">
+
+// //         <button
+// //           type="button"
+// //           onClick={onCancel}
+// //           className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-5 py-2.5 text-xs font-bold text-gray-600 transition hover:bg-gray-50"
+// //         >
+// //           <RotateCcw size={15} />
+// //           Cancel
+// //         </button>
+
+// //         <button
+// //           type="submit"
+// //           className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-red-600 to-rose-600 px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-red-200 transition hover:-translate-y-0.5 hover:shadow-lg"
+// //         >
+// //           <Save size={16} />
+// //           {initialData ? "Update Gallery" : "Save Gallery"}
+// //         </button>
+
+// //       </div>
+
+// //     </form>
+// //   );
+// // };
+
+// // export default Galleryfrom;
+
+
+
+
+// "use client";
+
+// import React, { useEffect, useRef, useState } from "react";
+// import { motion } from "framer-motion";
+// import {
+//   ImagePlus,
+//   UploadCloud,
+//   X,
+//   Image as ImageIcon,
+//   Tag,
+//   FileText,
+//   CheckCircle2,
+//   Save,
+//   RotateCcw,
+//   Images,
+//   Camera,
+//   Eye,
+// } from "lucide-react";
+
+// const Galleryfrom = ({
+//   initialData = null,
+//   onSubmit,
+//   onCancel,
+// }) => {
+//   const fileInputRef = useRef(null);
+
+//   const [formData, setFormData] = useState({
+//     title: "",
+//     category: "",
+//     description: "",
+//     status: "Active",
+//   });
+
+//   const [imageFile, setImageFile] = useState(null);
+//   const [preview, setPreview] = useState("");
+//   const [errors, setErrors] = useState({});
+//   const [isSubmitting, setIsSubmitting] = useState(false);
+
+//   const categories = [
+//     "Donation Camp",
+//     "Donor Activities",
+//     "Our Team",
+//     "Awareness",
+//     "Events",
+//     "Medical Activities",
+//     "Other",
+//   ];
+
+//   useEffect(() => {
+//     if (initialData) {
+//       setFormData({
+//         title: initialData.title || "",
+//         category: initialData.category || "",
+//         description: initialData.description || "",
+//         status: initialData.status || "Active",
+//       });
+
+//       setPreview(initialData.image || initialData.image_url || "");
+//       setImageFile(null);
+//     } else {
+//       resetForm();
+//     }
+//   }, [initialData]);
+
+//   const resetForm = () => {
+//     setFormData({
+//       title: "",
+//       category: "",
+//       description: "",
+//       status: "Active",
+//     });
+
+//     setImageFile(null);
+//     setPreview("");
+//     setErrors({});
+
+//     if (fileInputRef.current) {
+//       fileInputRef.current.value = "";
+//     }
+//   };
+
+//   const handleChange = (e) => {
+//     const { name, value } = e.target;
+
+//     setFormData((prev) => ({
+//       ...prev,
+//       [name]: value,
+//     }));
+
+//     setErrors((prev) => ({
+//       ...prev,
+//       [name]: "",
+//     }));
+//   };
+
+//   const handleImageChange = (e) => {
+//     const file = e.target.files?.[0];
+
+//     if (!file) return;
+
+//     if (!file.type.startsWith("image/")) {
+//       setErrors((prev) => ({
+//         ...prev,
+//         image: "Please select a valid image.",
+//       }));
+//       return;
+//     }
+
+//     if (file.size > 5 * 1024 * 1024) {
+//       setErrors((prev) => ({
+//         ...prev,
+//         image: "Image size must be less than 5MB.",
+//       }));
+//       return;
+//     }
+
+//     setImageFile(file);
+//     setPreview(URL.createObjectURL(file));
+
+//     setErrors((prev) => ({
+//       ...prev,
+//       image: "",
+//     }));
+//   };
+
+//   const removeImage = () => {
+//     setImageFile(null);
+//     setPreview("");
+
+//     if (fileInputRef.current) {
+//       fileInputRef.current.value = "";
+//     }
+//   };
+
+//   const validateForm = () => {
+//     const newErrors = {};
+
+//     if (!formData.title.trim()) {
+//       newErrors.title = "Gallery title is required.";
+//     }
+
+//     if (!formData.category) {
+//       newErrors.category = "Please select a category.";
+//     }
+
+//     if (!preview && !imageFile) {
+//       newErrors.image = "Please upload a gallery image.";
+//     }
+
+//     if (!formData.description.trim()) {
+//       newErrors.description = "Description is required.";
+//     }
+
+//     setErrors(newErrors);
+
+//     return Object.keys(newErrors).length === 0;
+//   };
+
+//   const handleSubmit = async (e) => {
+//     e.preventDefault();
+
+//     if (!validateForm()) return;
+
+//     const payload = {
+//       ...formData,
+//       image: imageFile || initialData?.image || initialData?.image_url || "",
+//     };
+
+//     try {
+//       setIsSubmitting(true);
+//       await onSubmit?.(payload);
+//     } catch (error) {
+//       console.error("Gallery submit error:", error);
+//     } finally {
+//       setIsSubmitting(false);
+//     }
+//   };
+
+//   const inputClass =
+//     "w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:ring-4 focus:ring-red-50";
+
+//   const labelClass =
+//     "mb-2 flex items-center gap-2 text-sm font-semibold text-gray-700";
+
+//   return (
+//     <form onSubmit={handleSubmit} className="space-y-5">
+
+//       {/* Main Form */}
+//       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+
+//         {/* Left Image Section */}
+//         <motion.div
+//           initial={{ opacity: 0, y: 12 }}
+//           animate={{ opacity: 1, y: 0 }}
+//           className="space-y-5 lg:col-span-5"
+//         >
+//           <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+
+//             <div className="flex items-center gap-3 border-b border-gray-100 bg-gradient-to-r from-red-50 to-rose-50 px-5 py-4">
+//               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-md shadow-red-200">
+//                 <ImageIcon size={19} />
+//               </div>
+
+//               <div>
+//                 <h3 className="text-sm font-bold text-gray-800">
+//                   Gallery Image
+//                 </h3>
+//                 <p className="text-xs text-gray-500">
+//                   Upload your gallery photo
+//                 </p>
+//               </div>
+//             </div>
+
+//             <div className="p-5">
+
+//               <input
+//                 ref={fileInputRef}
+//                 type="file"
+//                 accept="image/png,image/jpeg,image/webp"
+//                 onChange={handleImageChange}
+//                 className="hidden"
+//               />
+
+//               {preview ? (
+//                 <div className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
+//                   <img
+//                     src={preview}
+//                     alt="Gallery preview"
+//                     className="h-64 w-full object-cover"
+//                   />
+
+//                   <div className="absolute inset-0 flex items-center justify-center gap-3 bg-black/40 opacity-0 transition group-hover:opacity-100">
+//                     <button
+//                       type="button"
+//                       onClick={() => fileInputRef.current?.click()}
+//                       className="flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-gray-700 shadow-lg transition hover:bg-gray-100"
+//                     >
+//                       <UploadCloud size={15} />
+//                       Change
+//                     </button>
+
+//                     <button
+//                       type="button"
+//                       onClick={removeImage}
+//                       className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-600 text-white shadow-lg transition hover:bg-red-700"
+//                     >
+//                       <X size={17} />
+//                     </button>
+//                   </div>
+
+//                   <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-lg bg-white/95 px-3 py-1.5 text-xs font-semibold text-green-600 shadow">
+//                     <CheckCircle2 size={14} />
+//                     Image Ready
+//                   </div>
+//                 </div>
+//               ) : (
+//                 <button
+//                   type="button"
+//                   onClick={() => fileInputRef.current?.click()}
+//                   className="flex min-h-[260px] w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-red-200 bg-gradient-to-br from-red-50/80 to-rose-50/50 p-6 text-center transition hover:border-red-400 hover:bg-red-50"
+//                 >
+//                   <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-lg shadow-red-200">
+//                     <UploadCloud size={28} />
+//                   </div>
+
+//                   <h4 className="text-sm font-bold text-gray-800">
+//                     Upload Gallery Image
+//                   </h4>
+
+//                   <p className="mt-2 max-w-[220px] text-xs leading-5 text-gray-500">
+//                     Click here to browse and select your gallery image.
+//                   </p>
+
+//                   <span className="mt-4 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-red-600 shadow-sm">
+//                     Choose Image
+//                   </span>
+//                 </button>
+//               )}
+
+//               {errors.image && (
+//                 <p className="mt-2 text-xs font-medium text-red-500">
+//                   {errors.image}
+//                 </p>
+//               )}
+
+//               <div className="mt-4 rounded-xl bg-gray-50 p-3">
+//                 <div className="flex items-start gap-2">
+//                   <ImagePlus size={16} className="mt-0.5 text-red-500" />
+//                   <div>
+//                     <p className="text-xs font-semibold text-gray-700">
+//                       Image Guidelines
+//                     </p>
+//                     <p className="mt-1 text-[11px] leading-5 text-gray-500">
+//                       JPG, PNG or WEBP format. Maximum image size 5MB.
+//                       Use high-quality images for the best appearance.
+//                     </p>
+//                   </div>
+//                 </div>
+//               </div>
+
+//             </div>
+//           </div>
+
+//           {/* Image Information */}
+//           <div className="rounded-2xl border border-red-100 bg-gradient-to-r from-red-50 to-rose-50 p-4">
+//             <div className="flex items-center gap-3">
+//               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-red-600 shadow-sm">
+//                 <Camera size={19} />
+//               </div>
+//               <div>
+//                 <p className="text-sm font-bold text-gray-800">
+//                   Gallery Collection
+//                 </p>
+//                 <p className="text-xs text-gray-500">
+//                   Share your memorable moments.
+//                 </p>
+//               </div>
+//             </div>
+//           </div>
+//         </motion.div>
+
+//         {/* Right Details Section */}
+//         <motion.div
+//           initial={{ opacity: 0, y: 12 }}
+//           animate={{ opacity: 1, y: 0 }}
+//           transition={{ delay: 0.08 }}
+//           className="space-y-5 lg:col-span-7"
+//         >
+
+//           {/* Basic Details */}
+//           <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+
+//             <div className="flex items-center gap-3 border-b border-gray-100 bg-gradient-to-r from-red-50 to-rose-50 px-5 py-4">
+//               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-md shadow-red-200">
+//                 <Images size={19} />
+//               </div>
+
+//               <div>
+//                 <h3 className="text-sm font-bold text-gray-800">
+//                   Gallery Details
+//                 </h3>
+//                 <p className="text-xs text-gray-500">
+//                   Enter gallery image information
+//                 </p>
+//               </div>
+//             </div>
+
+//             <div className="space-y-5 p-5">
+
+//               {/* Title */}
+//               <div>
+//                 <label className={labelClass}>
+//                   <ImagePlus size={15} className="text-red-500" />
+//                   Gallery Title <span className="text-red-500">*</span>
+//                 </label>
+
+//                 <input
+//                   type="text"
+//                   name="title"
+//                   value={formData.title}
+//                   onChange={handleChange}
+//                   placeholder="Enter gallery title"
+//                   className={inputClass}
+//                 />
+
+//                 {errors.title && (
+//                   <p className="mt-1.5 text-xs text-red-500">
+//                     {errors.title}
+//                   </p>
+//                 )}
+//               </div>
+
+//               {/* Category */}
+//               <div>
+//                 <label className={labelClass}>
+//                   <Tag size={15} className="text-red-500" />
+//                   Gallery Category <span className="text-red-500">*</span>
+//                 </label>
+
+//                 <select
+//                   name="category"
+//                   value={formData.category}
+//                   onChange={handleChange}
+//                   className={inputClass}
+//                 >
+//                   <option value="">Select gallery category</option>
+
+//                   {categories.map((category) => (
+//                     <option key={category} value={category}>
+//                       {category}
+//                     </option>
+//                   ))}
+//                 </select>
+
+//                 {errors.category && (
+//                   <p className="mt-1.5 text-xs text-red-500">
+//                     {errors.category}
+//                   </p>
+//                 )}
+//               </div>
+
+//               {/* Description */}
+//               <div>
+//                 <label className={labelClass}>
+//                   <FileText size={15} className="text-red-500" />
+//                   Description <span className="text-red-500">*</span>
+//                 </label>
+
+//                 <textarea
+//                   name="description"
+//                   rows={5}
+//                   value={formData.description}
+//                   onChange={handleChange}
+//                   placeholder="Write a short description about this gallery image..."
+//                   className={`${inputClass} resize-none`}
+//                 />
+
+//                 <div className="mt-1 flex justify-between">
+//                   {errors.description ? (
+//                     <p className="text-xs text-red-500">
+//                       {errors.description}
+//                     </p>
+//                   ) : (
+//                     <span className="text-[11px] text-gray-400">
+//                       Describe the image or event.
+//                     </span>
+//                   )}
+
+//                   <span className="text-[11px] text-gray-400">
+//                     {formData.description.length} characters
+//                   </span>
+//                 </div>
+//               </div>
+
+//             </div>
+//           </div>
+
+//           {/* Publishing Settings */}
+//           <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+
+//             <div className="flex items-center gap-3 border-b border-gray-100 bg-gradient-to-r from-red-50 to-rose-50 px-5 py-4">
+//               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-md shadow-red-200">
+//                 <Eye size={19} />
+//               </div>
+
+//               <div>
+//                 <h3 className="text-sm font-bold text-gray-800">
+//                   Publishing Settings
+//                 </h3>
+//                 <p className="text-xs text-gray-500">
+//                   Manage gallery visibility
+//                 </p>
+//               </div>
+//             </div>
+
+//             <div className="p-5">
+//               <label className={labelClass}>
+//                 <CheckCircle2 size={15} className="text-red-500" />
+//                 Gallery Status
+//               </label>
+
+//               <div className="grid grid-cols-2 gap-3">
+
+//                 {["Active", "Inactive"].map((status) => (
+//                   <button
+//                     key={status}
+//                     type="button"
+//                     onClick={() =>
+//                       setFormData((prev) => ({ ...prev, status }))
+//                     }
+//                     className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition ${
+//                       formData.status === status
+//                         ? status === "Active"
+//                           ? "border-green-200 bg-green-50 text-green-700 shadow-sm"
+//                           : "border-gray-300 bg-gray-100 text-gray-700 shadow-sm"
+//                         : "border-gray-200 bg-white text-gray-500 hover:border-red-200 hover:bg-red-50"
+//                     }`}
+//                   >
+//                     <span
+//                       className={`h-2 w-2 rounded-full ${
+//                         status === "Active"
+//                           ? "bg-green-500"
+//                           : "bg-gray-400"
+//                       }`}
+//                     />
+//                     {status}
+//                     {formData.status === status && (
+//                       <CheckCircle2 size={15} />
+//                     )}
+//                   </button>
+//                 ))}
+
+//               </div>
+//             </div>
+//           </div>
+
+//         </motion.div>
+//       </div>
+
+//       {/* Bottom Action Bar */}
+//       <div className="flex flex-col-reverse justify-between gap-3 rounded-2xl border border-gray-100 bg-gray-50 p-4 sm:flex-row sm:items-center">
+
+//         <button
+//           type="button"
+//           onClick={onCancel}
+//           className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-gray-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+//         >
+//           <X size={16} />
+//           Cancel
+//         </button>
+
+//         <div className="flex flex-col gap-2 sm:flex-row">
+//           <button
+//             type="button"
+//             onClick={resetForm}
+//             className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-gray-600 transition hover:bg-gray-100"
+//           >
+//             <RotateCcw size={15} />
+//             Reset
+//           </button>
+
+//           <button
+//             type="submit"
+//             disabled={isSubmitting}
+//             className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 via-red-600 to-rose-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-red-200 transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+//           >
+//             <Save size={16} />
+//             {isSubmitting
+//               ? "Saving..."
+//               : initialData
+//                 ? "Update Gallery"
+//                 : "Save Gallery"}
+//           </button>
+//         </div>
+
+//       </div>
+
+//     </form>
+//   );
+// };
+
+// export default Galleryfrom;

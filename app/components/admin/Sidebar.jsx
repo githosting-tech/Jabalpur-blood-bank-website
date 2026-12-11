@@ -1044,7 +1044,10 @@ import {
   X,
   Menu,
   Heart,
+  Newspaper,
+  Images,
 } from "lucide-react";
+import Image from "next/image";
 
 const Sidebar = ({ collapsed, setCollapsed }) => {
   const pathname = usePathname();
@@ -1054,59 +1057,126 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
   const [logoutLoading, setLogoutLoading] = useState(false);
   const [showLogout, setShowLogout] = useState(false);
 
-  const menuGroups = [
-    {
-      title: "OVERVIEW",
-      items: [
-        {
-          name: "Dashboard",
-          href: "/admin/dashboard",
-          icon: LayoutDashboard,
-        },
-      ],
-    },
-    {
-      title: "BLOOD MANAGEMENT",
-      items: [
-        {
-          name: "Donors",
-          href: "/admin/donors",
-          icon: Users,
-        },
-        // {
-        //   name: "Blood Inventory",
-        //   href: "/admin/inventory",
-        //   icon: Droplet,
-        // },
-      ],
-    },
-    {
-      title: "OPERATIONS",
-      items: [
-        {
-          name: "Blood Camps",
-          href: "/admin/camps",
-          icon: CalendarDays,
-        },
-      ],
-    },
-    {
-      title: "PREFERENCES",
-      items: [
-        {
-          name: "Settings",
-          href: "/admin/settings",
-          icon: Settings,
-        },
-        {
-          name: "Help & Support",
-          href: "/admin/support",
-          icon: LifeBuoy,
-        },
-      ],
-    },
-  ];
+  // const menuGroups = [
+  //   {
+  //     title: "OVERVIEW",
+  //     items: [
+  //       {
+  //         name: "Dashboard",
+  //         href: "/admin/dashboard",
+  //         icon: LayoutDashboard,
+  //       },
+  //     ],
+  //   },
+  //   {
+  //     title: "BLOOD MANAGEMENT",
+  //     items: [
+  //       {
+  //         name: "Donors",
+  //         href: "/admin/donors",
+  //         icon: Users,
+  //       },
+  //       // {
+  //       //   name: "Blood Inventory",
+  //       //   href: "/admin/inventory",
+  //       //   icon: Droplet,
+  //       // },
+  //     ],
+  //   },
+  //   {
+  //     title: "OPERATIONS",
+  //     items: [
+  //       {
+  //         name: "Blood Camps",
+  //         href: "/admin/camps",
+  //         icon: CalendarDays,
+  //       },
+  //     ],
+  //   },
+  //   {
+  //     title: "PREFERENCES",
+  //     items: [
+  //       {
+  //         name: "Settings",
+  //         href: "/admin/settings",
+  //         icon: Settings,
+  //       },
+  //       {
+  //         name: "Help & Support",
+  //         href: "/admin/support",
+  //         icon: LifeBuoy,
+  //       },
+  //     ],
+  //   },
+  // ];
 
+  const menuGroups = [
+  {
+    title: "OVERVIEW",
+    items: [
+      {
+        name: "Dashboard",
+        href: "/admin/dashboard",
+        icon: LayoutDashboard,
+      },
+    ],
+  },
+  {
+    title: "BLOOD MANAGEMENT",
+    items: [
+      {
+        name: "Donors",
+        href: "/admin/donors",
+        icon: Users,
+      },
+      //  {
+      //      name: "Blood Inventory",
+      //      href: "/admin/inventory",
+      //      icon: Droplet,
+      //  },
+    ],
+  },
+  {
+    title: "OPERATIONS",
+    items: [
+      {
+        name: "Blood Camps",
+        href: "/admin/camps",
+        icon: CalendarDays,
+      },
+    ],
+  },
+  {
+    title: "CONTENT MANAGEMENT",
+    items: [
+      {
+        name: "Blogs",
+        href: "/admin/blog",
+        icon: Newspaper,
+      },
+      {
+        name: "Gallery",
+        href: "/admin/gallery",
+        icon: Images,
+      },
+    ],
+  },
+  {
+    title: "PREFERENCES",
+    items: [
+      {
+        name: "Settings",
+        href: "/admin/settings",
+        icon: Settings,
+      },
+      {
+        name: "Help & Support",
+        href: "/admin/support",
+        icon: LifeBuoy,
+      },
+    ],
+  },
+];
   const isActive = (href) => {
     if (href === "/admin/dashboard") {
       return pathname === href || pathname === "/admin";
@@ -1205,9 +1275,19 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
             onClick={closeMobile}
             className="flex min-w-0 items-center gap-2.5"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 via-red-600 to-rose-600 text-white shadow-md shadow-red-200">
+            {/* <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 via-red-600 to-rose-600 text-white shadow-md shadow-red-200">
               <Droplet size={21} fill="white" strokeWidth={1.5} />
-            </div>
+            </div> */}
+
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 via-red-600 to-rose-600 shadow-md shadow-red-200">
+            <Image
+              src="/images/logo.png"
+              alt="Blood Bank Logo"
+              width={30}
+              height={30}
+              className="h-9 w-9 object-contain"
+            />
+          </div>
 
             {!collapsed && (
               <motion.div
@@ -1324,14 +1404,14 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
 
         {/* Bottom */}
         <div className="shrink-0 border-t border-rose-100 p-2.5">
-          {!collapsed && (
+          {/* {!collapsed && (
             <div className="mb-2 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-red-50 to-rose-50 px-2.5 py-2">
               <Heart size={13} className="fill-red-500 text-red-500" />
               <span className="text-[9px] font-semibold text-rose-600">
                 Saving Lives, Together
               </span>
             </div>
-          )}
+          )} */}
 
           <button
             onClick={() => setShowLogout(true)}

@@ -675,7 +675,7 @@ export default function Gallerypage() {
         title="Our Moments"
         highlight="Of Humanity"
         description="Explore the moments, memories and stories of compassion that inspire us to save lives through blood donation."
-        image="/images/gallery-image.png"
+        image="/images/gallery-image01.png"
       />
 
       {/* =====================================

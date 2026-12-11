@@ -2,32 +2,75 @@ import db from "../lib/db";
 
 
 
+// export const createDonor = async (donor) => {
+//   const [result] = await db.execute(
+//     `INSERT INTO donors (emp_id,
+//       full_name, gender, dob, blood_group, phone,
+//       email, city, address, weight, last_donation,
+//       health_condition, donor_image, status
+//     ) VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+//     [
+//       donor.emp_id,
+//       donor.fullName,
+//       donor.gender,
+//       donor.dob,
+//       donor.bloodGroup,
+//       donor.phone,
+//       donor.email,
+//       donor.city,
+//       donor.address,
+//       donor.weight,
+//       donor.lastDonation || null,
+//       donor.healthCondition,
+//       donor.donorImage,
+//       "Pending",
+//     ]
+//   );
+
+//   return result;
+// };
+
+
+
 export const createDonor = async (donor) => {
   const [result] = await db.execute(
     `INSERT INTO donors (
-      full_name, gender, dob, blood_group, phone,
-      email, city, address, weight, last_donation,
-      health_condition, donor_image, status
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      emp_id,
+      full_name,
+      gender,
+      dob,
+      blood_group,
+      phone,
+      email,
+      city,
+      address,
+      weight,
+      last_donation,
+      health_condition,
+      donor_image,
+      status
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
+      donor.emp_id || 0,
       donor.fullName,
       donor.gender,
-      donor.dob,
+      donor.dob || null,
       donor.bloodGroup,
       donor.phone,
-      donor.email,
-      donor.city,
-      donor.address,
-      donor.weight,
+      donor.email || null,
+      donor.city || null,
+      donor.address || null,
+      donor.weight || null,
       donor.lastDonation || null,
-      donor.healthCondition,
-      donor.donorImage,
+      donor.healthCondition || null,
+      donor.donorImage || null,
       "Pending",
     ]
   );
 
   return result;
 };
+
 
 export const getAllDonors = async () => {
   const [rows] = await db.execute(

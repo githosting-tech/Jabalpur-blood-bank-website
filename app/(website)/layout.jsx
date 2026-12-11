@@ -30,35 +30,27 @@ export default function WebsiteLayout({ children }) {
               intro
               contained={false}
             /> */}
+         {/* <GhostCursor
+          color="#B00000"
+          size={80}
+          trailLength={50}
+          inertia={0.5}
+          turbulence={0.5}
+          drift={0.3}
+          bloomStrength={0.6}
+          grainIntensity={0.05}
+          detail={1}
+          brightness={1}
+          bloomRadius={1}
+          edgeIntensity={0}
+          fadeDelayMs={1000}
+          fadeDurationMs={1500}
+          clickPuff
+          intro
+      />  */}
         {children}
 
-          <Toaster
-    position="top-right"
-    reverseOrder={false}
-    toastOptions={{
-      duration: 3000,
-      style: {
-        borderRadius: "12px",
-        background: "#ffffff",
-        color: "#333333",
-        fontSize: "14px",
-        fontWeight: "500",
-        boxShadow: "0 8px 25px rgba(220,38,38,0.12)",
-      },
-      success: {
-        iconTheme: {
-          primary: "#dc2626",
-          secondary: "#ffffff",
-        },
-      },
-      error: {
-        iconTheme: {
-          primary: "#dc2626",
-          secondary: "#ffffff",
-        },
-      },
-    }}
-  />
+        
       </main>
       <Footer />
     </>

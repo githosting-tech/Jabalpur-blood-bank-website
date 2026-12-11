@@ -367,6 +367,9 @@ const DataTable = ({
                       {column.render
                         ? column.render(row, rowIndex)
                         : row[column.key] ?? "-"}
+                        {/* {column.render
+                          ? column.render(row[column.key], row, rowIndex)
+                          : row[column.key] ?? "-"} */}
                     </td>
                   ))}
                 </tr>

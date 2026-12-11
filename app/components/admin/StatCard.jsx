@@ -560,14 +560,14 @@ const StatCard = ({
             </p>
           )}
 
-          {hasTrend && (
+          {/* {hasTrend && (
             <p className="mt-1.5 flex items-center gap-1 text-[10px]">
               <span className={`font-bold ${isPositive ? "text-green-600" : "text-red-600"}`}>
                 {String(trend).replace(/^\+/, "")}
               </span>
               <span className="text-gray-500">{trendLabel}</span>
             </p>
-          )}
+          )} */}
         </div>
 
         {/* ICON BADGE */}
