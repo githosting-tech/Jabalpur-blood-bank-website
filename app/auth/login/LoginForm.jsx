@@ -23,6 +23,7 @@ import axios from "axios";
 import {base_url} from "@/app/config/config";
 import toast from "react-hot-toast";
 import Image from "next/image";
+import BloodGroupAnimation from "./BloodGroupAnimation";
 
 const API_URL = `${base_url}auth/login`;
 
@@ -221,137 +222,9 @@ const handleSubmit = async (e) => {
 
       {/* BACKGROUND ANIMATION */}
       {/* <div className="pointer-events-none fixed inset-0 overflow-hidden"> */}
-      <div
-            className="pointer-events-none fixed inset-0 overflow-hidden bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/images/donation-camp01.png')" }}
-            >
-         <div className="absolute inset-0 bg-black/80" />
+     
 
-
-        {/* Red Glow */}
-        <motion.div
-          animate={
-            reduceMotion
-              ? {}
-              : {
-                  x: [0, 50, 0],
-                  y: [0, 30, 0],
-                  scale: [1, 1.15, 1],
-                }
-          }
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute -left-40 -top-40 h-[450px] w-[450px] rounded-full bg-red-300/30 blur-[100px]"
-        />
-
-        {/* Rose Glow */}
-        <motion.div
-          animate={
-            reduceMotion
-              ? {}
-              : {
-                  x: [0, -50, 0],
-                  y: [0, -35, 0],
-                  scale: [1, 1.2, 1],
-                }
-          }
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-rose-300/40 blur-[110px]"
-        />
-
-        {/* Middle Glow */}
-        <motion.div
-          animate={
-            reduceMotion
-              ? {}
-              : {
-                  y: [0, -30, 0],
-                  x: [0, 25, 0],
-                }
-          }
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute left-[40%] top-[20%] h-64 w-64 rounded-full bg-red-200/25 blur-[90px]"
-        />
-
-        {/* Falling Blood Drops */}
-        {!reduceMotion &&
-          Array.from({ length: 32 }).map((_, i) => {
-            const size = 12 + (i % 5) * 4;
-            const duration = 6 + (i % 7);
-            const left = (i * 37 + 8) % 100;
-
-            return (
-              <motion.div
-                key={i}
-                initial={{
-                  y: "-12vh",
-                  opacity: 0,
-                  rotate: 0,
-                }}
-                animate={{
-                  y: "112vh",
-                  opacity: [0, 0.65, 0.8, 0.55, 0],
-                  x: [0, 12, -10, 8, 0],
-                  rotate: [0, 15, -10, 15, 0],
-                }}
-                transition={{
-                  duration,
-                  delay: -((i * 1.7) % duration),
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                style={{
-                  position: "absolute",
-                  left: `${left}%`,
-                  top: 0,
-                }}
-              >
-                <Droplet
-                  size={size}
-                  strokeWidth={1.5}
-                  className="fill-red-500/100 text-red-500/45"
-                />
-              </motion.div>
-            );
-          })}
-
-        {/* Floating Particles */}
-        {!reduceMotion &&
-          Array.from({ length: 18 }).map((_, i) => (
-            <motion.div
-              key={`particle-${i}`}
-              animate={{
-                y: [0, -35, 0],
-                x: [0, 15, -10, 0],
-                opacity: [0.15, 0.6, 0.2],
-                scale: [0.8, 1.3, 0.8],
-              }}
-              transition={{
-                duration: 4 + (i % 5),
-                delay: i * 0.25,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              style={{
-                position: "absolute",
-                left: `${(i * 43 + 12) % 100}%`,
-                top: `${(i * 29 + 10) % 100}%`,
-              }}
-              className="h-1.5 w-1.5 rounded-full bg-red-500/50 shadow-[0_0_10px_rgba(220,38,38,0.4)]"
-            />
-          ))}
-      </div>
+      <BloodGroupAnimation/>
 
       {/* MAIN LOGIN CARD */}
       <motion.div
@@ -786,3 +659,138 @@ const handleSubmit = async (e) => {
     </main>
   );
 }
+
+
+
+
+//  <div
+//             className="pointer-events-none fixed inset-0 overflow-hidden bg-cover bg-center bg-no-repeat"
+//             style={{ backgroundImage: "url('/images/donation-camp01.png')" }}
+//             >
+//          <div className="absolute inset-0 bg-black/80" />
+
+
+//         {/* Red Glow */}
+//         <motion.div
+//           animate={
+//             reduceMotion
+//               ? {}
+//               : {
+//                   x: [0, 50, 0],
+//                   y: [0, 30, 0],
+//                   scale: [1, 1.15, 1],
+//                 }
+//           }
+//           transition={{
+//             duration: 12,
+//             repeat: Infinity,
+//             ease: "easeInOut",
+//           }}
+//           className="absolute -left-40 -top-40 h-[450px] w-[450px] rounded-full bg-red-300/30 blur-[100px]"
+//         />
+
+//         {/* Rose Glow */}
+//         <motion.div
+//           animate={
+//             reduceMotion
+//               ? {}
+//               : {
+//                   x: [0, -50, 0],
+//                   y: [0, -35, 0],
+//                   scale: [1, 1.2, 1],
+//                 }
+//           }
+//           transition={{
+//             duration: 15,
+//             repeat: Infinity,
+//             ease: "easeInOut",
+//           }}
+//           className="absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-rose-300/40 blur-[110px]"
+//         />
+
+//         {/* Middle Glow */}
+//         <motion.div
+//           animate={
+//             reduceMotion
+//               ? {}
+//               : {
+//                   y: [0, -30, 0],
+//                   x: [0, 25, 0],
+//                 }
+//           }
+//           transition={{
+//             duration: 10,
+//             repeat: Infinity,
+//             ease: "easeInOut",
+//           }}
+//           className="absolute left-[40%] top-[20%] h-64 w-64 rounded-full bg-red-200/25 blur-[90px]"
+//         />
+
+//         {/* Falling Blood Drops */}
+//         {!reduceMotion &&
+//           Array.from({ length: 32 }).map((_, i) => {
+//             const size = 12 + (i % 5) * 4;
+//             const duration = 6 + (i % 7);
+//             const left = (i * 37 + 8) % 100;
+
+//             return (
+//               <motion.div
+//                 key={i}
+//                 initial={{
+//                   y: "-12vh",
+//                   opacity: 0,
+//                   rotate: 0,
+//                 }}
+//                 animate={{
+//                   y: "112vh",
+//                   opacity: [0, 0.65, 0.8, 0.55, 0],
+//                   x: [0, 12, -10, 8, 0],
+//                   rotate: [0, 15, -10, 15, 0],
+//                 }}
+//                 transition={{
+//                   duration,
+//                   delay: -((i * 1.7) % duration),
+//                   repeat: Infinity,
+//                   ease: "linear",
+//                 }}
+//                 style={{
+//                   position: "absolute",
+//                   left: `${left}%`,
+//                   top: 0,
+//                 }}
+//               >
+//                 <Droplet
+//                   size={size}
+//                   strokeWidth={1.5}
+//                   className="fill-red-500/100 text-red-500/45"
+//                 />
+//               </motion.div>
+//             );
+//           })}
+
+//         {/* Floating Particles */}
+//         {!reduceMotion &&
+//           Array.from({ length: 18 }).map((_, i) => (
+//             <motion.div
+//               key={`particle-${i}`}
+//               animate={{
+//                 y: [0, -35, 0],
+//                 x: [0, 15, -10, 0],
+//                 opacity: [0.15, 0.6, 0.2],
+//                 scale: [0.8, 1.3, 0.8],
+//               }}
+//               transition={{
+//                 duration: 4 + (i % 5),
+//                 delay: i * 0.25,
+//                 repeat: Infinity,
+//                 ease: "easeInOut",
+//               }}
+//               style={{
+//                 position: "absolute",
+//                 left: `${(i * 43 + 12) % 100}%`,
+//                 top: `${(i * 29 + 10) % 100}%`,
+//               }}
+//               className="h-1.5 w-1.5 rounded-full bg-red-500/50 shadow-[0_0_10px_rgba(220,38,38,0.4)]"
+//             />
+//           ))}
+//       </div>
