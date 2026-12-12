@@ -863,7 +863,7 @@ export default function Dashboardpage() {
         <div className="flex items-center gap-2">
           <div className="hidden items-center gap-1.5 rounded-lg border border-rose-100 bg-white px-3 py-2 text-[10px] font-semibold text-slate-500 sm:flex">
             <CalendarDays size={13} className="text-red-500" />
-            {formatDate(new Date())}
+            {/* {formatDate(new Date())} */}
           </div>
 
           <button
