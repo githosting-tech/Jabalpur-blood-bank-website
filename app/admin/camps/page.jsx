@@ -382,6 +382,8 @@ import {
 
 import toast from "react-hot-toast";
 import apiServices from "@/app/services/apiSevices";
+import useSWRMutation from "swr/mutation";
+import { getLocalStorage } from "@/app/utils/localStorage";
 
 // DATE FORMAT
 const formatDate = (date) => {
@@ -435,22 +437,24 @@ const prepareFormData = (values, id = null) => {
 };
 
 // API REQUEST
-const saveCampAPI = async (values, id = null) => {
-  const formData = prepareFormData(values, id);
+// const saveCampAPI = async (values, id = null) => {
+//   const formData = prepareFormData(values, id);
 
-  const response = await fetch("/api/camps", {
-    method: id ? "PUT" : "POST",
-    body: formData,
-  });
+//   const response = await fetch("camps", {
+//     method: id ? "PUT" : "POST",
+//     body: formData,
+//   });
 
-  const result = await response.json();
+//   const result = await response.json();
 
-  if (!response.ok || result.success === false) {
-    throw new Error(result.message || "Something went wrong");
-  }
+//   if (!response.ok || result.success === false) {
+//     throw new Error(result.message || "Something went wrong");
+//   }
 
-  return result;
-};
+//   return result;
+// };
+
+
 
 const Page = () => {
   const [search, setSearch] = useState("");
@@ -558,29 +562,77 @@ const Page = () => {
   };
 
   // SAVE CAMP
+  // const handleSaveCamp = async (formData) => {
+  //   const isEdit = Boolean(selectedCamp);
+
+  //   try {
+  //     await saveCampAPI(formData,isEdit ? selectedCamp.id : null);
+
+  //     await mutate();
+
+  //     toast.success(
+  //       isEdit
+  //         ? "Camp updated successfully"
+  //         : "Camp added successfully"
+  //     );
+
+  //     setIsModalOpen(false);
+  //     setSelectedCamp(null);
+  //   } catch (error) {
+  //     toast.error(error.message || "Failed to save camp");
+  //   }
+  // };
+
+
   const handleSaveCamp = async (formData) => {
-    const isEdit = Boolean(selectedCamp);
+  try {
+    // Get logged-in user
+    const user = getLocalStorage("user") || null;
 
-    try {
-      await saveCampAPI(
-        formData,
-        isEdit ? selectedCamp.id : null
-      );
-
-      await mutate();
-
-      toast.success(
-        isEdit
-          ? "Camp updated successfully"
-          : "Camp added successfully"
-      );
-
-      setIsModalOpen(false);
-      setSelectedCamp(null);
-    } catch (error) {
-      toast.error(error.message || "Failed to save camp");
+    // Add employee ID
+    if (user?.id) {
+      formData.set("emp_id", user.id);
     }
-  };
+
+    // Check form data
+    for (const [key, value] of formData.entries()) {
+      console.log(key, value);
+    }
+
+    if (selectedCamp) {
+      // Update Camp
+      await apiServices.put(
+        `camps/${selectedCamp.id}`,
+        formData
+      );
+
+      toast.success("Camp updated successfully!");
+    } else {
+      // Create Camp
+      await apiServices.post("camps", formData);
+
+      toast.success("Camp added successfully!");
+
+      // Reset filters and pagination
+      setPage(1);
+      setSearch("");
+    }
+
+    // Refresh camp list
+    await mutate();
+
+    // Close modal
+    setIsModalOpen(false);
+    setSelectedCamp(null);
+
+  } catch (error) {
+    console.error("Save camp error:", error);
+
+    toast.error(error.message || "Unable to save camp");
+
+    throw error;
+  }
+};
 
   // DELETE CAMP
   const handleDeleteCamp = async (camp) => {

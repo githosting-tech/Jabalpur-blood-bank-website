@@ -426,11 +426,16 @@
 // export default Page;
 
 
+import CharacterCard from '@/app/components/admin/CharacterCard'
 import React from 'react'
+
+
 
 const Settingpage = () => {
   return (
-    <div>Under Working</div>
+    <div className='flex flex-1 justify-center items-center h-100'>
+      underworking
+    </div>
   )
 }
 

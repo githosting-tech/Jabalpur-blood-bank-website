@@ -485,6 +485,8 @@ import StatCard from "@/app/components/admin/StatCard";
 import Modal from "@/app/components/common/Modal";
 import Galleryfrom from "@/app/components/admin/forms/Galleryfrom";
 import apiServices from "@/app/services/apiSevices";
+import toast from "react-hot-toast";
+import { getLocalStorage } from "@/app/utils/localStorage";
 
 const formatDate = (date) => {
   if (!date) return "-";
@@ -623,59 +625,113 @@ const Gallerypage = () => {
   };
 
   // SAVE
+  // const handleSaveGallery = async (formData) => {
+  //   const now = new Date().toISOString();
+
+  //   if (selectedGallery) {
+  //     // TODO: Connect your PUT API here.
+  //     // This currently updates the SWR cache only.
+  //     await mutate(
+  //       (current) => ({
+  //         ...current,
+  //         data: (current?.data || []).map((item) =>
+  //           item.id === selectedGallery.id
+  //             ? {
+  //                 ...item,
+  //                 ...formData,
+  //                 image_url:
+  //                   formData.image_url ||
+  //                   formData.image ||
+  //                   item.image_url,
+  //                 updated_at: now,
+  //               }
+  //             : item
+  //         ),
+  //       }),
+  //       { revalidate: false }
+  //     );
+  //   } else {
+  //     // TODO: Connect your POST API here.
+  //     // This currently adds the item to SWR cache only.
+  //     const newGallery = {
+  //       ...formData,
+  //       id: Date.now(),
+  //       image_url: formData.image_url || formData.image,
+  //       created_at: now,
+  //       updated_at: now,
+  //     };
+
+  //     await mutate(
+  //       (current) => ({
+  //         ...current,
+  //         data: [
+  //           newGallery,
+  //           ...(current?.data || []),
+  //         ],
+  //       }),
+  //       { revalidate: false }
+  //     );
+
+  //     setPage(1);
+  //   }
+
+  //   setIsModalOpen(false);
+  //   setSelectedGallery(null);
+  // };
+
   const handleSaveGallery = async (formData) => {
-    const now = new Date().toISOString();
+  try {
+    // Get logged-in user
+    const user = getLocalStorage("user") || null;
 
-    if (selectedGallery) {
-      // TODO: Connect your PUT API here.
-      // This currently updates the SWR cache only.
-      await mutate(
-        (current) => ({
-          ...current,
-          data: (current?.data || []).map((item) =>
-            item.id === selectedGallery.id
-              ? {
-                  ...item,
-                  ...formData,
-                  image_url:
-                    formData.image_url ||
-                    formData.image ||
-                    item.image_url,
-                  updated_at: now,
-                }
-              : item
-          ),
-        }),
-        { revalidate: false }
-      );
-    } else {
-      // TODO: Connect your POST API here.
-      // This currently adds the item to SWR cache only.
-      const newGallery = {
-        ...formData,
-        id: Date.now(),
-        image_url: formData.image_url || formData.image,
-        created_at: now,
-        updated_at: now,
-      };
-
-      await mutate(
-        (current) => ({
-          ...current,
-          data: [
-            newGallery,
-            ...(current?.data || []),
-          ],
-        }),
-        { revalidate: false }
-      );
-
-      setPage(1);
+    // Add employee ID if required by frontend
+    if (user?.id) {
+      formData.set("emp_id", user.id);
     }
 
+    // Debug FormData
+    for (const [key, value] of formData.entries()) {
+      console.log(key, value);
+    }
+
+    if (selectedGallery) {
+      // Update Gallery
+      await apiServices.put(
+        `gallery/${selectedGallery.id}`,
+        formData
+      );
+
+      toast.success("Gallery updated successfully!");
+    } else {
+      // Create Gallery
+      await apiServices.post("gallery", formData);
+
+      toast.success("Gallery image added successfully!");
+
+      // Reset pagination
+      setPage(1);
+      setSearch("");
+    }
+
+    // Refresh Gallery List
+    await mutate();
+
+    // Close Modal
     setIsModalOpen(false);
     setSelectedGallery(null);
-  };
+
+  } catch (error) {
+    console.error("Save Gallery Error:", error);
+
+    toast.error(
+      error.response?.data?.message ||
+      error.message ||
+      "Unable to save gallery image"
+    );
+
+    throw error;
+  }
+};
 
   // CLOSE ADD / EDIT MODAL
   const closeModal = () => {
